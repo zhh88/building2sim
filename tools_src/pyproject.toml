@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "building2sim"
+version = "0.1.0"
+description = "建筑到仿真管线小工具集：IFC→IndoorGML 导航图 + SimReady 的多层可导航仿真环境自动化管线"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+ifc = ["ifcopenshell>=0.7.0", "pyproj>=3.6"]
+cv = ["opencv-python>=4.8", "pytesseract>=0.3"]
+# 规划：sim = ["isaacsim"]  # T8/T9/T10/T12
+
+[project.scripts]
+building2sim = "building2sim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["building2sim*"]

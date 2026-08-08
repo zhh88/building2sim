@@ -1,0 +1,13 @@
+# building2sim 依赖
+# 核心（纯 Python，零依赖）已内置标准库，无需安装即可运行 room-adj / navgraph / validate / ocrlayout(JSON)
+
+# IFC 侧工具（T0/T1/T2/T4）需要：
+ifcopenshell>=0.7.0
+pyproj>=3.6
+
+# T11 真实图片管线（可选）：
+# opencv-python>=4.8
+# pytesseract>=0.3
+
+# 规划中（T3/T8/T9/T10/T12）：
+# occt (OpenCASCADE via pythonocc-core)  /  isaacsim
