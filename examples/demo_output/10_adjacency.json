@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.2",
+  "edges": [
+    {
+      "storey": "Level1",
+      "roomA": "大厅",
+      "roomB": "走廊",
+      "roomA_guid": "L1_Hall",
+      "roomB_guid": "L1_Cor",
+      "via_door": "L1_D1",
+      "width_m": 1.2,
+      "evidence": "declared"
+    },
+    {
+      "storey": "Level1",
+      "roomA": "走廊",
+      "roomB": "楼梯间",
+      "roomA_guid": "L1_Cor",
+      "roomB_guid": "L1_Stair",
+      "via_door": "L1_D2",
+      "width_m": 1.0,
+      "evidence": "declared"
+    },
+    {
+      "storey": "Level2",
+      "roomA": "办公室A",
+      "roomB": "走廊",
+      "roomA_guid": "L2_OffA",
+      "roomB_guid": "L2_Cor",
+      "via_door": "L2_D3",
+      "width_m": 1.2,
+      "evidence": "declared"
+    },
+    {
+      "storey": "Level2",
+      "roomA": "走廊",
+      "roomB": "楼梯间",
+      "roomA_guid": "L2_Cor",
+      "roomB_guid": "L2_Stair",
+      "via_door": "L2_D4",
+      "width_m": 1.0,
+      "evidence": "declared"
+    }
+  ],
+  "warnings": [],
+  "unresolved": [],
+  "storeys": 2,
+  "tol_m": 2.0
+}

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "building2sim-wallcut"
+version = "0.2.0"
+description = "T3 first slice: standalone 2D room-boundary wall segment cutting around doors"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = ["building2sim-core>=0.2,<0.3"]
+
+[project.scripts]
+b2s-wall-cut = "b2s_wallcut.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["b2s_wallcut*"]

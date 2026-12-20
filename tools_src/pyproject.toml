@@ -4,17 +4,35 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "building2sim"
-version = "0.1.0"
-description = "建筑到仿真管线小工具集：IFC→IndoorGML 导航图 + SimReady 的多层可导航仿真环境自动化管线"
+version = "0.2.0"
+description = "技术预览：建筑到拓扑 / 导航图的多工具套件（独立工具包另行发布）"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
-dependencies = []
+license = { text = "Apache-2.0" }
+dependencies = [
+    "building2sim-core>=0.2,<0.3",
+    "building2sim-room-adj>=0.2,<0.3",
+    "building2sim-navgraph>=0.2,<0.3",
+    "building2sim-validate>=0.2,<0.3",
+    "building2sim-semantic>=0.2,<0.3",
+    "building2sim-wallcut>=0.2,<0.3",
+]
 
 [project.optional-dependencies]
-ifc = ["ifcopenshell>=0.7.0", "pyproj>=3.6"]
-cv = ["opencv-python>=4.8", "pytesseract>=0.3"]
-# 规划：sim = ["isaacsim"]  # T8/T9/T10/T12
+ifc = [
+    "building2sim-ifc>=0.2,<0.3",
+    "building2sim-rebase>=0.2,<0.3",
+    "building2sim-storeys>=0.2,<0.3",
+    "building2sim-spaces>=0.2,<0.3",
+    "building2sim-vertical>=0.2,<0.3",
+]
+usd = [
+    "building2sim-collision>=0.2,<0.3",
+    "building2sim-physics>=0.2,<0.3",
+    "building2sim-verify>=0.2,<0.3",
+]
+image = ["building2sim-plan-ocr>=0.2,<0.3"]
+# 规划：cv / sim 需在对应工具真正实现并通过回归后再发布 extra
 
 [project.scripts]
 building2sim = "building2sim.cli:main"

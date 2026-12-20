@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "building2sim-collision"
+version = "0.2.0"
+description = "T10 standalone approximate static USD floor/wall collision proxy exporter"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "building2sim-core>=0.2,<0.3",
+    "building2sim-wallcut>=0.2,<0.3",
+    "usd-core==25.5",
+]
+
+[project.scripts]
+b2s-collision = "b2s_collision.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["b2s_collision*"]

@@ -1,0 +1,269 @@
+{
+  "name": "SampleHospital",
+  "schema_version": "0.2.0",
+  "crs": {
+    "epsg": 4547,
+    "up_axis": "Z"
+  },
+  "storeys": [
+    {
+      "name": "Level1",
+      "elevation": 0.0,
+      "rooms": [
+        {
+          "guid": "L1_Hall",
+          "name": "大厅",
+          "storey": "Level1",
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              8
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "centroid": [
+            5,
+            4
+          ],
+          "area": 80
+        },
+        {
+          "guid": "L1_Cor",
+          "name": "走廊",
+          "storey": "Level1",
+          "polygon": [
+            [
+              10,
+              0
+            ],
+            [
+              16,
+              0
+            ],
+            [
+              16,
+              8
+            ],
+            [
+              10,
+              8
+            ]
+          ],
+          "centroid": [
+            13,
+            4
+          ],
+          "area": 48
+        },
+        {
+          "guid": "L1_Stair",
+          "name": "楼梯间",
+          "storey": "Level1",
+          "polygon": [
+            [
+              16,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              8
+            ],
+            [
+              16,
+              8
+            ]
+          ],
+          "centroid": [
+            18,
+            4
+          ],
+          "area": 32
+        }
+      ],
+      "doors": [
+        {
+          "guid": "L1_D1",
+          "name": "门1",
+          "storey": "Level1",
+          "point": [
+            10,
+            4
+          ],
+          "connects": [
+            "L1_Hall",
+            "L1_Cor"
+          ],
+          "width": 1.2,
+          "swing": "in"
+        },
+        {
+          "guid": "L1_D2",
+          "name": "门2",
+          "storey": "Level1",
+          "point": [
+            16,
+            4
+          ],
+          "connects": [
+            "L1_Cor",
+            "L1_Stair"
+          ],
+          "width": 1.0,
+          "swing": "in"
+        }
+      ],
+      "walls": []
+    },
+    {
+      "name": "Level2",
+      "elevation": 4.5,
+      "rooms": [
+        {
+          "guid": "L2_OffA",
+          "name": "办公室A",
+          "storey": "Level2",
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              8
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "centroid": [
+            5,
+            4
+          ],
+          "area": 80
+        },
+        {
+          "guid": "L2_Cor",
+          "name": "走廊",
+          "storey": "Level2",
+          "polygon": [
+            [
+              10,
+              0
+            ],
+            [
+              16,
+              0
+            ],
+            [
+              16,
+              8
+            ],
+            [
+              10,
+              8
+            ]
+          ],
+          "centroid": [
+            13,
+            4
+          ],
+          "area": 48
+        },
+        {
+          "guid": "L2_Stair",
+          "name": "楼梯间",
+          "storey": "Level2",
+          "polygon": [
+            [
+              16,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              20,
+              8
+            ],
+            [
+              16,
+              8
+            ]
+          ],
+          "centroid": [
+            18,
+            4
+          ],
+          "area": 32
+        }
+      ],
+      "doors": [
+        {
+          "guid": "L2_D3",
+          "name": "门3",
+          "storey": "Level2",
+          "point": [
+            10,
+            4
+          ],
+          "connects": [
+            "L2_OffA",
+            "L2_Cor"
+          ],
+          "width": 1.2,
+          "swing": "in"
+        },
+        {
+          "guid": "L2_D4",
+          "name": "门4",
+          "storey": "Level2",
+          "point": [
+            16,
+            4
+          ],
+          "connects": [
+            "L2_Cor",
+            "L2_Stair"
+          ],
+          "width": 1.0,
+          "swing": "in"
+        }
+      ],
+      "walls": []
+    }
+  ],
+  "verticals": [
+    {
+      "type": "stair",
+      "from_storey": "Level1",
+      "to_storey": "Level2",
+      "at": [
+        18,
+        4
+      ],
+      "clearance": 1.1,
+      "guid": "V1"
+    }
+  ]
+}

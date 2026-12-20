@@ -1,0 +1,88 @@
+{
+  "schema_version": "0.2",
+  "rule_version": "2026-12-20",
+  "target_schema": "0.2.0",
+  "vocabulary": [
+    "office",
+    "meeting_room",
+    "classroom",
+    "corridor",
+    "lobby",
+    "stairwell",
+    "elevator",
+    "bedroom",
+    "living_room",
+    "kitchen",
+    "bathroom",
+    "storage",
+    "utility",
+    "retail",
+    "gallery",
+    "unknown"
+  ],
+  "summary": {
+    "rooms": 6,
+    "mapped": 6,
+    "unknown": 0,
+    "coverage": 1.0,
+    "explicit_overrides_applied": 0,
+    "ignored_overrides": 0,
+    "class_counts": {
+      "corridor": 2,
+      "lobby": 1,
+      "office": 1,
+      "stairwell": 2
+    }
+  },
+  "rooms": [
+    {
+      "guid": "L1_Hall",
+      "name": "大厅",
+      "storey": "Level1",
+      "semantic_class": "lobby",
+      "source": "rule",
+      "matched_term": "大厅"
+    },
+    {
+      "guid": "L1_Cor",
+      "name": "走廊",
+      "storey": "Level1",
+      "semantic_class": "corridor",
+      "source": "rule",
+      "matched_term": "走廊"
+    },
+    {
+      "guid": "L1_Stair",
+      "name": "楼梯间",
+      "storey": "Level1",
+      "semantic_class": "stairwell",
+      "source": "rule",
+      "matched_term": "楼梯间"
+    },
+    {
+      "guid": "L2_OffA",
+      "name": "办公室A",
+      "storey": "Level2",
+      "semantic_class": "office",
+      "source": "rule",
+      "matched_term": "办公室"
+    },
+    {
+      "guid": "L2_Cor",
+      "name": "走廊",
+      "storey": "Level2",
+      "semantic_class": "corridor",
+      "source": "rule",
+      "matched_term": "走廊"
+    },
+    {
+      "guid": "L2_Stair",
+      "name": "楼梯间",
+      "storey": "Level2",
+      "semantic_class": "stairwell",
+      "source": "rule",
+      "matched_term": "楼梯间"
+    }
+  ],
+  "warnings": []
+}

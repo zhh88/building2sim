@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>building2sim 教程作品集</title>
+<style>
+body{margin:0;background:#081121;color:#e2e8f0;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+header{padding:48px max(24px,7vw) 24px} h1{font-size:36px;margin:0 0 8px} p{color:#94a3b8}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:24px;padding:0 max(24px,7vw) 64px}
+.card{background:#0f1d31;border:1px solid #374c65;border-radius:18px;overflow:hidden}
+video{display:block;width:100%;background:#000} .body{padding:18px 20px 22px} h2{font-size:21px;margin:0 0 8px}
+a{color:#34d399} .notice{margin:12px 0 0;padding:12px 16px;border-left:3px solid #fbbf24;background:#172031}
+nav a{margin-right:20px}
+</style></head><body>
+<header><h1>building2sim 教程作品集</h1><p>从真实建筑资料到可验证的拓扑、语义与静态仿真资产。四集真实输出短片 + 图解 + 操作教程。</p>
+<p class="notice">这些视频是数据重建教程（1280×720 / 30 fps / 12 秒），不是 Unreal 渲染。真实输出、退出码与限制来自 examples/demo_output/run_manifest.json。agentViewer 项目 IR 已校验并保存，但本次渲染调用被拒绝，未生成 UE 作品快照。</p>
+<nav><a href="01_topology_and_gate.png">拓扑图解</a><a href="02_wallcut_usd_physics.png">USD 证据链</a><a href="03_plan_image_to_rooms.png">PNG→房间</a><a href="04_pipeline_dashboard.png">15 步看板</a><a href="../README.md">操作教程</a></nav></header>
+<main>
+    <article class="card">
+      <video controls preload="metadata" poster="tutorial-01-topology.png">
+        <source src="tutorial-01-topology.mp4" type="video/mp4">
+      </video>
+      <div class="body">
+        <h2>01 · 拓扑：每条边有证据，失败有退出码</h2>
+        <p>building2sim 教程 01：两层、六房间、四扇门、一条楼梯连接；样例 PASS，公开 IFC 样例被质量门 REJECT（exit 2）；摘要计数等于实际 GML。所有数字来自 examples/demo_output 的真实执行。</p>
+        <a href="tutorial-01-topology.mp4">播放 / 下载 MP4</a>
+      </div>
+    </article>
+    <article class="card">
+      <video controls preload="metadata" poster="tutorial-02-semantic-wallcut-image.png">
+        <source src="tutorial-02-semantic-wallcut-image.mp4" type="video/mp4">
+      </video>
+      <div class="body">
+        <h2>02 · 语义、门洞与图像入口：保留“不知道”</h2>
+        <p>building2sim 教程 02：T9 六房间全部有来源、unknown 可保留、显式 GUID 覆盖；T3 24 个去重墙段与 4 处门洞；T11 从 600×400 合成线条图提取 3 个房间。无文字 OCR、无门楼梯识别。</p>
+        <a href="tutorial-02-semantic-wallcut-image.mp4">播放 / 下载 MP4</a>
+      </div>
+    </article>
+    <article class="card">
+      <video controls preload="metadata" poster="tutorial-03-usd-collision-physics.png">
+        <source src="tutorial-03-usd-collision-physics.mp4" type="video/mp4">
+      </video>
+      <div class="body">
+        <h2>03 · 从平面到 USD：碰撞、材质、结构门</h2>
+        <p>building2sim 教程 03：T10 生成 30 个静态碰撞体（6 地板 + 24 墙片 + 4 处门洞）；T8 把 30/30 碰撞体绑定到物理材质（参数为默认假设）；T12 严格 USD 结构门通过但未在 Isaac/PhysX 运行。</p>
+        <a href="tutorial-03-usd-collision-physics.mp4">播放 / 下载 MP4</a>
+      </div>
+    </article>
+    <article class="card">
+      <video controls preload="metadata" poster="tutorial-04-reproducible-delivery.png">
+        <source src="tutorial-04-reproducible-delivery.mp4" type="video/mp4">
+      </video>
+      <div class="body">
+        <h2>04 · 可复现交付：13 个工具、真实文件、可追踪限制</h2>
+        <p>building2sim 教程 04：一条命令完成 15 步真实运行；13 个工具 ID 均有独立发行包，35 项测试、15 个隔离环境、16 个发行物；负向测试与未验证范围留下可审计记录。</p>
+        <a href="tutorial-04-reproducible-delivery.mp4">播放 / 下载 MP4</a>
+      </div>
+    </article></main></body></html>

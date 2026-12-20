@@ -1,0 +1,496 @@
+{
+  "schema_version": "0.2",
+  "generated_at_utc": "2026-12-20T11:06:57.874553+00:00",
+  "python": "3.12.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "ifcopenshell": "0.9.0.post1",
+    "pyproj": "3.7.2",
+    "usd-core": "25.5",
+    "opencv-python-headless": "4.14.0.94",
+    "numpy": "2.5.5",
+    "Pillow": "13.0.0"
+  },
+  "fixtures": {
+    "ifc": {
+      "path": "fixtures/ifc/AC20-FZK-Haus.ifc",
+      "sha256": "70cc8ff245fc0894201d96496c031005a5cbd7a96b22d8a1b87c5a883fb77994"
+    },
+    "model": {
+      "path": "fixtures/sample_building.json",
+      "sha256": "de87810f774eaf7c3162084e3a00f588a4aadf824e0dd328e59e5d81308ab678"
+    },
+    "plan_image": {
+      "path": "fixtures/plan_sample.png",
+      "sha256": "d15de37071219c5da0e972de0eac062b538b90a98d34cc410fc8caebf223dc80"
+    }
+  },
+  "all_ok": true,
+  "negative_gates": [
+    "05"
+  ],
+  "steps": [
+    {
+      "id": "01",
+      "title": "T1 楼层清单（公开 IFC 样例）",
+      "command": [
+        "python",
+        "-m",
+        "building2sim.cli",
+        "storeys",
+        "--ifc",
+        "fixtures/ifc/AC20-FZK-Haus.ifc",
+        "--out",
+        "../examples/demo_output/01_storeys.json"
+      ],
+      "workingDirectory": "tools_src",
+      "expectedReturnCode": 0,
+      "actualReturnCode": 0,
+      "ok": true,
+      "durationMs": 360.7,
+      "outputs": [
+        {
+          "path": "demo_output/01_storeys.json",
+          "exists": true,
+          "bytes": 309,
+          "sha256": "4b098f93a0f667f841bb6fe0ea7145d9012b5fa95f6f1f76ec8698b44b4c6ce8"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "title": "T2 提取并写出 IFC BuildingModel",
+      "command": [
+        "python",
+        "-m",
+        "building2sim.cli",
+        "spaces",
+        "--ifc",
+        "fixtures/ifc/AC20-FZK-Haus.ifc",
+        "--storey",
+        "Erdgeschoss",
+        "--out",
+        "../examples/demo_output/02_level1_spaces.json",
+        "--model-out",
+        "../examples/demo_output/02_ifc_building.json"
+      ],
+      "workingDirectory": "tools_src",
+      "expectedReturnCode": 0,
+      "actualReturnCode": 0,
+      "ok": true,
+      "durationMs": 366.4,
+      "outputs": [
+        {
+          "path": "demo_output/02_level1_spaces.json",
+          "exists": true,
+          "bytes": 5115,
+          "sha256": "58f95db17357b84ed8a34c903e8d2e5c87a2da0a17164f14942580a2d65e8758"
+        },
+        {
+          "path": "demo_output/02_ifc_building.json",
+          "exists": true,
+          "bytes": 7975,
+          "sha256": "3a9fa2ad5ebb36637d00a0ffed41a3b7923e586ff9bdb2ae019277438bc16253"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "title": "T4 竖向交通线索",
+      "command": [
+        "python",
+        "-m",
+        "building2sim.cli",
+        "vertical",
+        "--ifc",
+        "fixtures/ifc/AC20-FZK-Haus.ifc",
+        "--out",
+        "../examples/demo_output/03_vertical.json"
+      ],
+      "workingDirectory": "tools_src",
+      "expectedReturnCode": 0,
+      "actualReturnCode": 0,
+      "ok": true,
+      "durationMs": 370.4,
+      "outputs": [
+        {
+          "path": "demo_output/03_vertical.json",
+          "exists": true,
+          "bytes": 177,
+          "sha256": "73a46734c984824d0be2ac48d8a5b3bd386b86567d7d6b06679bbb35438b77d0"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "title": "T0 根放置归位、单位换算与实测校验",
+      "command": [
+        "python",
+        "-m",
+        "building2sim.cli",
+        "rebase",
+        "--ifc",
+        "fixtures/ifc/AC20-FZK-Haus.ifc",
+        "--anchor-kind",
+        "xy",
+        "--anchor",
+        "1250.5,430.25,2.5",
+        "--out",
+        "../examples/demo_output/04_local.ifc",
+        "--transform-out",
+        "../examples/demo_output/04_rebase_transform.json"
+      ],
+      "workingDirectory": "tools_src",
+      "expectedReturnCode": 0,
+      "actualReturnCode": 0,
+      "ok": true,
+      "durationMs": 629.5,
+      "outputs": [
+        {
+          "path": "demo_output/04_local.ifc",
+          "exists": true,
+          "bytes": 2526596,
+          "sha256": "7ac8e98df22a5352d32b1f8c78b7e11ff1ec5a41c6b802eedfb1e6c6bbff26c5"
+        },
+        {
+          "path": "demo_output/04_rebase_transform.json",
+          "exists": true,
+          "bytes": 948,
+          "sha256": "342c286c20d6cf0c14940f4e4513e3bd50fc0d77c00b269f3adb5d30f367c576"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "title": "T7 质量门正确拒绝不连通的公开 IFC 拓扑",
+      "command": [
+        "python",
+        "-m",
+        "building2sim.cli",
+        "validate",
+        "--model",
+        "../examples/demo_output/02_ifc_building.json",
+        "--out",
+        "../examples/demo_output/05_ifc_gate_report.json"
+      ],
+      "workingDirectory": "tools_src",
+      "expectedReturnCode": 2,
+      "actualReturnCode": 2,
+      "ok": true,
+      "durationMs": 85.9,
+      "outputs": [
+        {
+          "path": "demo_output/05_ifc_gate_report.json",
+          "exists": true,
+          "bytes": 948,
+          "sha256": "2c1eb9ca2ab3fa0e48f06193d9e0ae1ae7969322b512dd6026967aa9b30e786a"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "title": "T9 对 IFC 房间名做语义分类（7/7，仅规则来源）",
+      "command": [
+        "python",
+        "-m",
+        "building2sim.cli",
+        "semantic",
+        "--model",
+        "../examples/demo_output/02_ifc_building.json",
+        "--out",
+        "../examples/demo_output/06_ifc_semantic.json"
+      ],
+      "workingDirectory": "tools_src",
+      "expectedReturnCode": 0,
+      "actualReturnCode": 0,
+      "ok": true,
+      "durationMs": 87.1,
+      "outputs": [
+        {
+          "path": "demo_output/06_ifc_semantic.json",
+          "exists": true,
+          "bytes": 2218,
+          "sha256": "54d04fd8f8bff96066a931953a1c474fe1e0d936ce99f202c3368c8e0319ec6a"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "T5 邻接推断并写出补齐 connects 的模型",
+      "command": [
+        "python",
+        "-m",
+        "building2sim.cli",
+        "room-adj",
+        "--model",
+        "fixtures/sample_building.json",
+        "--out",
+        "../examples/demo_output/10_adjacency.json",
+        "--model-out",
+        "../examples/demo_output/10_enriched.json"
+      ],
+      "workingDirectory": "tools_src",
+      "expectedReturnCode": 0,
+      "actualReturnCode": 0,
+      "ok": true,
+      "durationMs": 87.1,
+      "outputs": [
+        {
+          "path": "demo_output/10_adjacency.json",
+          "exists": true,
+          "bytes": 1088,
+          "sha256": "40ac7bfdd43bf3ff33cbb0376f9f6f552278a9da21785f149faa28167ef85243"
+        },
+        {
+          "path": "demo_output/10_enriched.json",
+          "exists": true,
+          "bytes": 4954,
+          "sha256": "ef72080b16ccde11d9334ca2d5f1a668efb4bb8dc5a291c0ed605141aa8a8a84"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "title": "T7 拓扑质量门通过",
+      "command": [
+        "python",
+        "-m",
+        "building2sim.cli",
+        "validate",
+        "--model",
+        "../examples/demo_output/10_enriched.json",
+        "--out",
+        "../examples/demo_output/11_validation.json"
+      ],
+      "workingDirectory": "tools_src",
+      "expectedReturnCode": 0,
+      "actualReturnCode": 0,
+      "ok": true,
+      "durationMs": 90.2,
+      "outputs": [
+        {
+          "path": "demo_output/11_validation.json",
+          "exists": true,
+          "bytes": 881,
+          "sha256": "3e750b3de18f6926172d6049f8bfb2ab033ff46253a78494f4fc2cc20578d01c"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "title": "T6 生成实验性 IndoorGML-style GML",
+      "command": [
+        "python",
+        "-m",
+        "building2sim.cli",
+        "navgraph",
+        "--model",
+        "../examples/demo_output/10_enriched.json",
+        "--out",
+        "../examples/demo_output/12_sample.nav.gml"
+      ],
+      "workingDirectory": "tools_src",
+      "expectedReturnCode": 0,
+      "actualReturnCode": 0,
+      "ok": true,
+      "durationMs": 86.2,
+      "outputs": [
+        {
+          "path": "demo_output/12_sample.nav.gml",
+          "exists": true,
+          "bytes": 4610,
+          "sha256": "af83b2b51763a3b46178b86a94b1ddbc391029c71b187b64ad199685dc07962f"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "title": "T9 房间语义分类（6/6）",
+      "command": [
+        "python",
+        "-m",
+        "building2sim.cli",
+        "semantic",
+        "--model",
+        "../examples/demo_output/10_enriched.json",
+        "--out",
+        "../examples/demo_output/13_semantic.json"
+      ],
+      "workingDirectory": "tools_src",
+      "expectedReturnCode": 0,
+      "actualReturnCode": 0,
+      "ok": true,
+      "durationMs": 86.8,
+      "outputs": [
+        {
+          "path": "demo_output/13_semantic.json",
+          "exists": true,
+          "bytes": 1839,
+          "sha256": "9613ae8c5f48f70e716f2937b0ce6d4e6026a203d09467c81e4b4436a8dc2dfc"
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "title": "T3 二维墙段与门洞切分",
+      "command": [
+        "python",
+        "-m",
+        "building2sim.cli",
+        "wall-cut",
+        "--model",
+        "../examples/demo_output/10_enriched.json",
+        "--out",
+        "../examples/demo_output/14_wallcut.json"
+      ],
+      "workingDirectory": "tools_src",
+      "expectedReturnCode": 0,
+      "actualReturnCode": 0,
+      "ok": true,
+      "durationMs": 91.1,
+      "outputs": [
+        {
+          "path": "demo_output/14_wallcut.json",
+          "exists": true,
+          "bytes": 5228,
+          "sha256": "71c3d29be1d019f225a403216f6428fc2f5d1baaab5f7a31027ca58de5590b6d"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "title": "T10 生成近似静态 USD 碰撞代理",
+      "command": [
+        "python",
+        "-m",
+        "building2sim.cli",
+        "collision",
+        "--model",
+        "../examples/demo_output/10_enriched.json",
+        "--out",
+        "../examples/demo_output/15_collision.usda",
+        "--report",
+        "../examples/demo_output/15_collision_report.json"
+      ],
+      "workingDirectory": "tools_src",
+      "expectedReturnCode": 0,
+      "actualReturnCode": 0,
+      "ok": true,
+      "durationMs": 219.1,
+      "outputs": [
+        {
+          "path": "demo_output/15_collision.usda",
+          "exists": true,
+          "bytes": 17856,
+          "sha256": "bbb5b9a1ad85a28b2d6eb129ea7e7667a58f7031bdbb043bcb2f4adeb158bcd4"
+        },
+        {
+          "path": "demo_output/15_collision_report.json",
+          "exists": true,
+          "bytes": 1516,
+          "sha256": "3065cac255c6bd61dc2b56d627de2bc5f945c4cd5aec14fbc3a1d2e9bb8d86be"
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "title": "T8 写入并绑定物理材质参数",
+      "command": [
+        "python",
+        "-m",
+        "building2sim.cli",
+        "physics",
+        "--usd",
+        "../examples/demo_output/15_collision.usda",
+        "--out",
+        "../examples/demo_output/16_physics.usda",
+        "--report",
+        "../examples/demo_output/16_physics_report.json"
+      ],
+      "workingDirectory": "tools_src",
+      "expectedReturnCode": 0,
+      "actualReturnCode": 0,
+      "ok": true,
+      "durationMs": 251.6,
+      "outputs": [
+        {
+          "path": "demo_output/16_physics.usda",
+          "exists": true,
+          "bytes": 24242,
+          "sha256": "624de68e9108e07fa279191477e05eecb4d1bd8b8d9829fb5762afde3caa5ca7"
+        },
+        {
+          "path": "demo_output/16_physics_report.json",
+          "exists": true,
+          "bytes": 1355,
+          "sha256": "b4655744ccadadb441d216ac7a0ad56bed150956383805717b312ab41aed70bb"
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "title": "T12 USD 结构验收门（严格物理材质绑定）",
+      "command": [
+        "python",
+        "-m",
+        "building2sim.cli",
+        "usd-verify",
+        "--usd",
+        "../examples/demo_output/16_physics.usda",
+        "--out",
+        "../examples/demo_output/17_usd_verify.json",
+        "--require-physics-material"
+      ],
+      "workingDirectory": "tools_src",
+      "expectedReturnCode": 0,
+      "actualReturnCode": 0,
+      "ok": true,
+      "durationMs": 213.0,
+      "outputs": [
+        {
+          "path": "demo_output/17_usd_verify.json",
+          "exists": true,
+          "bytes": 1287,
+          "sha256": "3a130c1e75378f9505b0465d5cd0ce8ba335a966b4c94b0d33518bd5457c4e6d"
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "title": "T11 平面图封闭房间区域矢量化",
+      "command": [
+        "python",
+        "-m",
+        "building2sim.cli",
+        "ocrlayout",
+        "--image",
+        "fixtures/plan_sample.png",
+        "--pixels-per-meter",
+        "100",
+        "--out",
+        "../examples/demo_output/20_plan2d.json",
+        "--model-out",
+        "../examples/demo_output/20_plan_model.json"
+      ],
+      "workingDirectory": "tools_src",
+      "expectedReturnCode": 0,
+      "actualReturnCode": 0,
+      "ok": true,
+      "durationMs": 183.2,
+      "outputs": [
+        {
+          "path": "demo_output/20_plan2d.json",
+          "exists": true,
+          "bytes": 2165,
+          "sha256": "f99018ddd1be282127d8c324541206488cdf509d3cade14d1cefa78b3e24e614"
+        },
+        {
+          "path": "demo_output/20_plan_model.json",
+          "exists": true,
+          "bytes": 1901,
+          "sha256": "a850f33c56dbe320591b5daa54f5b74c4d8e38a57b9a11a02ba5e9a750e356aa"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": "0.2",
+  "rule_version": "2026-12-20",
+  "target_schema": "0.2.0",
+  "vocabulary": [
+    "office",
+    "meeting_room",
+    "classroom",
+    "corridor",
+    "lobby",
+    "stairwell",
+    "elevator",
+    "bedroom",
+    "living_room",
+    "kitchen",
+    "bathroom",
+    "storage",
+    "utility",
+    "retail",
+    "gallery",
+    "unknown"
+  ],
+  "summary": {
+    "rooms": 7,
+    "mapped": 7,
+    "unknown": 0,
+    "coverage": 1.0,
+    "explicit_overrides_applied": 0,
+    "ignored_overrides": 0,
+    "class_counts": {
+      "bathroom": 1,
+      "bedroom": 1,
+      "corridor": 1,
+      "gallery": 1,
+      "kitchen": 1,
+      "living_room": 1,
+      "office": 1
+    }
+  },
+  "rooms": [
+    {
+      "guid": "347jFE2yX7IhCEIALmupEH",
+      "name": "Schlafzimmer",
+      "storey": "Erdgeschoss",
+      "semantic_class": "bedroom",
+      "source": "rule",
+      "matched_term": "schlafzimmer"
+    },
+    {
+      "guid": "0e_hbkIQ5DMQlIJ$2V3j_m",
+      "name": "Bad",
+      "storey": "Erdgeschoss",
+      "semantic_class": "bathroom",
+      "source": "rule",
+      "matched_term": "bad"
+    },
+    {
+      "guid": "2RSCzLOBz4FAK$_wE8VckM",
+      "name": "Buero",
+      "storey": "Erdgeschoss",
+      "semantic_class": "office",
+      "source": "rule",
+      "matched_term": "buero"
+    },
+    {
+      "guid": "0Lt8gR_E9ESeGH5uY_g9e9",
+      "name": "Wohnen",
+      "storey": "Erdgeschoss",
+      "semantic_class": "living_room",
+      "source": "rule",
+      "matched_term": "wohnen"
+    },
+    {
+      "guid": "3$f2p7VyLB7eox67SA_zKE",
+      "name": "Flur",
+      "storey": "Erdgeschoss",
+      "semantic_class": "corridor",
+      "source": "rule",
+      "matched_term": "flur"
+    },
+    {
+      "guid": "17JZcMFrf5tOftUTidA0d3",
+      "name": "Küche",
+      "storey": "Erdgeschoss",
+      "semantic_class": "kitchen",
+      "source": "rule",
+      "matched_term": "kuche"
+    },
+    {
+      "guid": "2dQFggKBb1fOc1CqZDIDlx",
+      "name": "Galerie",
+      "storey": "Dachgeschoss",
+      "semantic_class": "gallery",
+      "source": "rule",
+      "matched_term": "galerie"
+    }
+  ],
+  "warnings": []
+}

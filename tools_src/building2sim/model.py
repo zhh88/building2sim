@@ -1,119 +1,23 @@
-"""
-building2sim.model — 统一数据模型（整条管线的"基石"契约）
+# SPDX-License-Identifier: Apache-2.0
+"""Compatibility imports; the shared contract now lives in building2sim-core."""
+from b2s_core.model import (
+    LEGACY_SCHEMA_VERSIONS,
+    SCHEMA_VERSION,
+    BuildingModel,
+    Door,
+    Room,
+    Storey,
+    VerticalConnection,
+    Wall,
+)
 
-这是所有工具之间交换数据的唯一契约：
-  - IFC 读取器(ifc_reader)把 IFC 解析成 BuildingModel
-  - T5/T6/T7 等纯 Python 工具直接消费 BuildingModel，无需任何重依赖
-  - 任何工具都能把 BuildingModel 序列化为 JSON，实现"单独用 / 串起来用"同一套接口
-
-设计原则：
-  - 仅用标准库(dataclasses + json)，零第三方依赖 → 这一层永远可跑
-  - 几何只存 2D 投影多边形 + 楼层标高，足够生成导航图与坐标配准
-  - 物理/语义/3D 网格等重信息以"引用路径/标签"形式挂接，不在此层展开
-"""
-from __future__ import annotations
-import json
-from dataclasses import dataclass, field, asdict
-from typing import List, Dict, Any
-
-
-@dataclass
-class Room:
-    guid: str
-    name: str
-    storey: str
-    polygon: List[List[float]]   # 2D 顶点 [[x,y],...] (逆时针/顺时针均可)
-    centroid: List[float]        # [x,y]
-    area: float = 0.0
-
-
-@dataclass
-class Door:
-    guid: str
-    name: str
-    storey: str
-    point: List[float]           # [x,y] 门洞中心(2D)
-    connects: List[str] = field(default_factory=list)  # 房间 id/name，可空→由 T5 推断
-    width: float = 0.9
-    swing: str = "in"            # in / out / double
-
-
-@dataclass
-class Wall:
-    guid: str
-    storey: str
-    mesh: str = ""               # 网格文件路径(OBJ/STEP)，可空
-
-
-@dataclass
-class VerticalConnection:
-    type: str                    # "stair" | "elevator"
-    from_storey: str
-    to_storey: str
-    at: List[float] = field(default_factory=list)   # [x,y] 出口位置
-    clearance: float = 1.0
-    guid: str = ""
-
-
-@dataclass
-class Storey:
-    name: str
-    elevation: float             # 相对局部原点的 Z 标高(米)
-    rooms: List[Room] = field(default_factory=list)
-    doors: List[Door] = field(default_factory=list)
-    walls: List[Wall] = field(default_factory=list)
-
-
-@dataclass
-class BuildingModel:
-    name: str
-    crs: Dict[str, Any] = field(default_factory=dict)   # {"epsg":4547,"up_axis":"Z",...}
-    storeys: List[Storey] = field(default_factory=list)
-    verticals: List[VerticalConnection] = field(default_factory=list)
-
-    # ---------- 序列化 ----------
-    def to_dict(self) -> Dict[str, Any]:
-        return asdict(self)
-
-    def save(self, path: str) -> None:
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(self.to_dict(), f, ensure_ascii=False, indent=2)
-
-    @classmethod
-    def load(cls, path: str) -> "BuildingModel":
-        with open(path, "r", encoding="utf-8") as f:
-            d = json.load(f)
-        return cls.from_dict(d)
-
-    @classmethod
-    def from_dict(cls, d: Dict[str, Any]) -> "BuildingModel":
-        storeys = [
-            Storey(
-                name=s["name"], elevation=float(s.get("elevation", 0.0)),
-                rooms=[Room(**r) for r in s.get("rooms", [])],
-                doors=[Door(**dr) for dr in s.get("doors", [])],
-                walls=[Wall(**w) for w in s.get("walls", [])],
-            )
-            for s in d.get("storeys", [])
-        ]
-        verticals = [VerticalConnection(**v) for v in d.get("verticals", [])]
-        return cls(name=d.get("name", "building"),
-                   crs=d.get("crs", {}),
-                   storeys=storeys, verticals=verticals)
-
-    # ---------- 实用查询 ----------
-    def storey(self, name: str) -> Storey | None:
-        for s in self.storeys:
-            if s.name == name:
-                return s
-        return None
-
-    def storey_order(self) -> List[Storey]:
-        """按标高升序返回楼层（跨层连通推导用）。"""
-        return sorted(self.storeys, key=lambda s: s.elevation)
-
-    def all_rooms(self) -> List[Room]:
-        return [r for s in self.storeys for r in s.rooms]
-
-    def all_doors(self) -> List[Door]:
-        return [d for s in self.storeys for d in s.doors]
+__all__ = [
+    "LEGACY_SCHEMA_VERSIONS",
+    "SCHEMA_VERSION",
+    "BuildingModel",
+    "Door",
+    "Room",
+    "Storey",
+    "VerticalConnection",
+    "Wall",
+]

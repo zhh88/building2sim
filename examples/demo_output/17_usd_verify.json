@@ -1,0 +1,46 @@
+{
+  "schema_version": "0.2",
+  "scope": "usd-structure-v0.2",
+  "tool": "b2s-usd-verify",
+  "tool_version": "0.2.0",
+  "input_usd": "16_physics.usda",
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "unverified": [
+    "未在 Isaac Sim / PhysX 或其他目标物理运行时中加载或执行",
+    "未验证语义属性、碰撞几何保真度、可通行性或真实机器人可行性",
+    "T8 物理参数是默认假设或用户配置，不是材料实测/标定值",
+    "未检查质量、惯性、关节、动态刚体或渲染材质"
+  ],
+  "stage": {
+    "default_prim": "/World",
+    "up_axis": "Z",
+    "meters_per_unit": 1.0,
+    "layer_tools": [
+      "b2s-collision",
+      "b2s-physics"
+    ]
+  },
+  "stats": {
+    "colliders_total": 30,
+    "colliders_enabled": 30,
+    "colliders_physics_material_bound": 30,
+    "materials_total": 1,
+    "colliders_under_floors_path": 6,
+    "colliders_under_walls_path": 24
+  },
+  "materials": [
+    {
+      "path": "/PhysicsMaterials/BuildingSurface",
+      "static_friction": 0.6000000238418579,
+      "dynamic_friction": 0.5,
+      "restitution": 0.0
+    }
+  ],
+  "checks": {
+    "require_physics_material": true,
+    "runtime_tested": false,
+    "semantic_validation": false
+  }
+}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "building2sim-rebase"
+version = "0.2.0"
+description = "T0 standalone IFC coordinate rebase with measured world-shift verification"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "building2sim-core>=0.2,<0.3",
+    "building2sim-ifc>=0.2,<0.3",
+    "pyproj>=3.6",
+]
+
+[project.scripts]
+b2s-rebase = "b2s_rebase.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["b2s_rebase*"]

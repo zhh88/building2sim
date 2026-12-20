@@ -1,0 +1,7 @@
+# Demo / tutorial dependencies (verified with Python 3.12)
+ifcopenshell==0.9.0.post1
+pyproj>=3.6
+usd-core==25.5
+opencv-python-headless>=4.8,<5
+Pillow>=10
+numpy

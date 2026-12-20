@@ -1,0 +1,12 @@
+[
+  {
+    "type": "stair",
+    "from": "Erdgeschoss",
+    "to": "Dachgeschoss",
+    "at": [
+      7.46000166218,
+      3.09660263014
+    ],
+    "clearance": 1.0
+  }
+]

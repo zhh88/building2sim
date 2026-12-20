@@ -1,0 +1,14 @@
+building2sim
+Copyright 2026 The building2sim Authors
+
+This product includes software developed by the building2sim project
+and its contributors.
+
+The project is licensed under the Apache License, Version 2.0.
+See LICENSE for the full license text.
+
+Third-party dependencies are not vendored in this repository. Optional
+dependencies retain their own licenses and notices.
+
+The public IFC fixture AC20-FZK-Haus.ifc is provided by IAI/KIT and retains its
+own terms; see THIRD_PARTY.md and tools_src/fixtures/ifc/README.md.

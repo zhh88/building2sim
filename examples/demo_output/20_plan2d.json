@@ -1,0 +1,112 @@
+{
+  "schema_version": "0.2",
+  "tool": "b2s-plan-ocr",
+  "tool_version": "0.2.0",
+  "source": {
+    "kind": "raster_image",
+    "file": "plan_sample.png",
+    "sha256": "d15de37071219c5da0e972de0eac062b538b90a98d34cc410fc8caebf223dc80",
+    "width_px": 600,
+    "height_px": 400
+  },
+  "floor": "L1",
+  "pixels_per_meter": 100.0,
+  "rooms": [
+    {
+      "guid": "R001",
+      "name": "Room 001",
+      "storey": "L1",
+      "polygon": [
+        [
+          3.03,
+          3.57
+        ],
+        [
+          3.03,
+          2.03
+        ],
+        [
+          5.57,
+          2.03
+        ],
+        [
+          5.57,
+          3.57
+        ]
+      ],
+      "centroid": [
+        4.3,
+        2.8
+      ],
+      "area": 3.9116
+    },
+    {
+      "guid": "R002",
+      "name": "Room 002",
+      "storey": "L1",
+      "polygon": [
+        [
+          0.43,
+          3.57
+        ],
+        [
+          0.43,
+          0.43
+        ],
+        [
+          2.97,
+          0.43
+        ],
+        [
+          2.97,
+          3.57
+        ]
+      ],
+      "centroid": [
+        1.7,
+        2.0
+      ],
+      "area": 7.9756
+    },
+    {
+      "guid": "R003",
+      "name": "Room 003",
+      "storey": "L1",
+      "polygon": [
+        [
+          3.03,
+          1.97
+        ],
+        [
+          3.03,
+          0.43
+        ],
+        [
+          5.57,
+          0.43
+        ],
+        [
+          5.57,
+          1.97
+        ]
+      ],
+      "centroid": [
+        4.3,
+        1.2
+      ],
+      "area": 3.9116
+    }
+  ],
+  "doors": [],
+  "stairs": [],
+  "warnings": [
+    "未执行文字 OCR；房间名为自动编号",
+    "门、窗、楼梯、电梯未从图像识别；doors/stairs 为空"
+  ],
+  "unverified": [
+    "只做单层封闭区域矢量化，不支持多层、门、窗、楼梯或电梯识别",
+    "尺度完全依赖 --pixels-per-meter，未从图像中的标注校准",
+    "未执行文字 OCR、房间名/语义识别或疏散图纸合规验证",
+    "结果必须人工核对，不可直接用于消防或安全决策"
+  ]
+}

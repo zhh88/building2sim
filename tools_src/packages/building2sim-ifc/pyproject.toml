@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "building2sim-ifc"
+version = "0.2.0"
+description = "Shared optional IFC adapter for building2sim IFC-side tool distributions"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = ["building2sim-core>=0.2,<0.3", "ifcopenshell>=0.9,<0.10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["b2s_ifc*"]

@@ -1,0 +1,101 @@
+## 01 — T1 楼层清单（公开 IFC 样例）
+$ python -m building2sim.cli storeys --ifc fixtures/ifc/AC20-FZK-Haus.ifc --out ../examples/demo_output/01_storeys.json
+exit=0
+[ifc-storeys] 2 个楼层 → ../examples/demo_output/01_storeys.json
+
+
+## 02 — T2 提取并写出 IFC BuildingModel
+$ python -m building2sim.cli spaces --ifc fixtures/ifc/AC20-FZK-Haus.ifc --storey Erdgeschoss --out ../examples/demo_output/02_level1_spaces.json --model-out ../examples/demo_output/02_ifc_building.json
+exit=0
+[ifc-spaces] 6 房间 / 5 门 / 9 墙 → ../examples/demo_output/02_level1_spaces.json
+[ifc-spaces] 完整 BuildingModel → ../examples/demo_output/02_ifc_building.json
+
+
+## 03 — T4 竖向交通线索
+$ python -m building2sim.cli vertical --ifc fixtures/ifc/AC20-FZK-Haus.ifc --out ../examples/demo_output/03_vertical.json
+exit=0
+[ifc-vertical] 1 条垂直连接 → ../examples/demo_output/03_vertical.json
+
+
+## 04 — T0 根放置归位、单位换算与实测校验
+$ python -m building2sim.cli rebase --ifc fixtures/ifc/AC20-FZK-Haus.ifc --anchor-kind xy --anchor 1250.5,430.25,2.5 --out ../examples/demo_output/04_local.ifc --transform-out ../examples/demo_output/04_rebase_transform.json
+exit=0
+[ifc-rebase] 已归位 → ../examples/demo_output/04_local.ifc
+  根放置平移 4 个 | 核对产品 127 个 | 实测最大误差 2.27e-13m
+
+
+## 05 — T7 质量门正确拒绝不连通的公开 IFC 拓扑
+$ python -m building2sim.cli validate --model ../examples/demo_output/02_ifc_building.json --out ../examples/demo_output/05_ifc_gate_report.json
+exit=2
+[validate] 拓扑质量检查 FAIL → ../examples/demo_output/05_ifc_gate_report.json
+  ERROR 房间拓扑不连通：存在 2 个独立连通分量
+  覆盖范围: topology-v0.2 | 未验证事项: 4
+
+
+## 06 — T9 对 IFC 房间名做语义分类（7/7，仅规则来源）
+$ python -m building2sim.cli semantic --model ../examples/demo_output/02_ifc_building.json --out ../examples/demo_output/06_ifc_semantic.json
+exit=0
+[semantic] 7/7 房间已分类 → ../examples/demo_output/06_ifc_semantic.json
+  未分类 0 | 显式覆盖 0
+
+
+## 10 — T5 邻接推断并写出补齐 connects 的模型
+$ python -m building2sim.cli room-adj --model fixtures/sample_building.json --out ../examples/demo_output/10_adjacency.json --model-out ../examples/demo_output/10_enriched.json
+exit=0
+[room-adj] 生成 4 条邻接边 → ../examples/demo_output/10_adjacency.json
+[room-adj] 未决门 0 个 | 警告 0 条
+
+
+## 11 — T7 拓扑质量门通过
+$ python -m building2sim.cli validate --model ../examples/demo_output/10_enriched.json --out ../examples/demo_output/11_validation.json
+exit=0
+[validate] 拓扑质量检查 PASS → ../examples/demo_output/11_validation.json
+  覆盖范围: topology-v0.2 | 未验证事项: 4
+
+
+## 12 — T6 生成实验性 IndoorGML-style GML
+$ python -m building2sim.cli navgraph --model ../examples/demo_output/10_enriched.json --out ../examples/demo_output/12_sample.nav.gml
+exit=0
+[navgraph] IndoorGML-style GML 已生成 → ../examples/demo_output/12_sample.nav.gml
+  楼层 2 | CellSpace 6 | Transition 4 | InterLayerConnection 1
+  未决门 0 | 警告 0
+
+
+## 13 — T9 房间语义分类（6/6）
+$ python -m building2sim.cli semantic --model ../examples/demo_output/10_enriched.json --out ../examples/demo_output/13_semantic.json
+exit=0
+[semantic] 6/6 房间已分类 → ../examples/demo_output/13_semantic.json
+  未分类 0 | 显式覆盖 0
+
+
+## 14 — T3 二维墙段与门洞切分
+$ python -m building2sim.cli wall-cut --model ../examples/demo_output/10_enriched.json --out ../examples/demo_output/14_wallcut.json
+exit=0
+[wall-cut] 二维墙段 24 | 有门洞的门 4 | 未决 0 → ../examples/demo_output/14_wallcut.json
+
+
+## 15 — T10 生成近似静态 USD 碰撞代理
+$ python -m building2sim.cli collision --model ../examples/demo_output/10_enriched.json --out ../examples/demo_output/15_collision.usda --report ../examples/demo_output/15_collision_report.json
+exit=0
+
+
+## 16 — T8 写入并绑定物理材质参数
+$ python -m building2sim.cli physics --usd ../examples/demo_output/15_collision.usda --out ../examples/demo_output/16_physics.usda --report ../examples/demo_output/16_physics_report.json
+exit=0
+[physics] 物理材质已写入 → ../examples/demo_output/16_physics.usda
+  绑定碰撞体 30/30
+
+
+## 17 — T12 USD 结构验收门（严格物理材质绑定）
+$ python -m building2sim.cli usd-verify --usd ../examples/demo_output/16_physics.usda --out ../examples/demo_output/17_usd_verify.json --require-physics-material
+exit=0
+[usd-verify] USD 结构检查 PASS → ../examples/demo_output/17_usd_verify.json
+  碰撞体 30 | 物理绑定 30
+
+
+## 20 — T11 平面图封闭房间区域矢量化
+$ python -m building2sim.cli ocrlayout --image fixtures/plan_sample.png --pixels-per-meter 100 --out ../examples/demo_output/20_plan2d.json --model-out ../examples/demo_output/20_plan_model.json
+exit=0
+[plan-ocr] 图片/布局 → ../examples/demo_output/20_plan2d.json | 房间 3 | 门 0 | 楼梯 0
+  WARN 未执行文字 OCR；房间名为自动编号
+  WARN 门、窗、楼梯、电梯未从图像识别；doors/stairs 为空

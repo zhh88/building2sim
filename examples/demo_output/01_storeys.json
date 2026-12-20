@@ -1,0 +1,19 @@
+{
+  "building": "AC20-FZK-Haus",
+  "storeys": [
+    {
+      "name": "Erdgeschoss",
+      "elevation": 0.0,
+      "rooms": 6,
+      "doors": 5,
+      "walls": 9
+    },
+    {
+      "name": "Dachgeschoss",
+      "elevation": 2.7,
+      "rooms": 1,
+      "doors": 0,
+      "walls": 4
+    }
+  ]
+}

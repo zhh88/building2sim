@@ -1,0 +1,1293 @@
+{
+  "format": "agentviewer.project",
+  "version": 1,
+  "meta": {
+    "id": "b2s-building-tutorial",
+    "name": "building2sim 教程 00 · 从真实建筑到可验证仿真环境",
+    "description": "用真实 demo 输出驱动的 building2sim 3D 教程场景：楼层拓扑、语义门洞、USD 碰撞/材质链与可复现边界。",
+    "createdBy": "agent",
+    "template": "building2sim + UE BasicShapes/StarterContent",
+    "generator": "building2sim 0.2.0 + agentViewer",
+    "duration": 12
+  },
+  "scene": {
+    "format": "agentviewer.scene",
+    "version": 1,
+    "upAxis": "Z",
+    "prims": [
+      {
+        "id": "p-ground",
+        "name": "Ground",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Plane",
+        "transform": {
+          "location": [
+            0,
+            0,
+            -4
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            45,
+            45,
+            1
+          ]
+        }
+      },
+      {
+        "id": "floor-l1_hall",
+        "name": "Floor Level1 大厅",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            -500.0,
+            0.0,
+            8.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            10.0,
+            8.0,
+            0.16
+          ]
+        },
+        "material": {
+          "preset": "green"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "floor-l1_cor",
+        "name": "Floor Level1 走廊",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            300.0,
+            0.0,
+            8.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            6.0,
+            8.0,
+            0.16
+          ]
+        },
+        "material": {
+          "preset": "blue"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "floor-l1_stair",
+        "name": "Floor Level1 楼梯间",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            800.0,
+            0.0,
+            8.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            4.0,
+            8.0,
+            0.16
+          ]
+        },
+        "material": {
+          "preset": "gold"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level1-00",
+        "name": "Wall Level1 0",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            -1000.0,
+            0.0,
+            241.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.1,
+            8.0,
+            4.5
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level1-01",
+        "name": "Wall Level1 1",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            -500.0,
+            -400.0,
+            241.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            10.0,
+            0.1,
+            4.5
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level1-02",
+        "name": "Wall Level1 2",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            -500.0,
+            400.0,
+            241.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            10.0,
+            0.1,
+            4.5
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level1-03",
+        "name": "Wall Level1 3",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            0.0,
+            -230.0,
+            241.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.1,
+            3.4,
+            4.5
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level1-04",
+        "name": "Wall Level1 4",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            300.0,
+            -400.0,
+            241.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            6.0,
+            0.1,
+            4.5
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level1-05",
+        "name": "Wall Level1 5",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            0.0,
+            230.0,
+            241.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.1,
+            3.4,
+            4.5
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level1-06",
+        "name": "Wall Level1 6",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            300.0,
+            400.0,
+            241.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            6.0,
+            0.1,
+            4.5
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level1-07",
+        "name": "Wall Level1 7",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            600.0,
+            -225.0,
+            241.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.1,
+            3.5,
+            4.5
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level1-08",
+        "name": "Wall Level1 8",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            800.0,
+            -400.0,
+            241.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            4.0,
+            0.1,
+            4.5
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level1-09",
+        "name": "Wall Level1 9",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            600.0,
+            225.0,
+            241.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.1,
+            3.5,
+            4.5
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level1-10",
+        "name": "Wall Level1 10",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            800.0,
+            400.0,
+            241.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            4.0,
+            0.1,
+            4.5
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level1-11",
+        "name": "Wall Level1 11",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            1000.0,
+            0.0,
+            241.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.1,
+            8.0,
+            4.5
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "floor-l2_offa",
+        "name": "Floor Level2 办公室A",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            -500.0,
+            0.0,
+            458.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            10.0,
+            8.0,
+            0.16
+          ]
+        },
+        "material": {
+          "preset": "red"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "floor-l2_cor",
+        "name": "Floor Level2 走廊",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            300.0,
+            0.0,
+            458.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            6.0,
+            8.0,
+            0.16
+          ]
+        },
+        "material": {
+          "preset": "blue"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "floor-l2_stair",
+        "name": "Floor Level2 楼梯间",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            800.0,
+            0.0,
+            458.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            4.0,
+            8.0,
+            0.16
+          ]
+        },
+        "material": {
+          "preset": "gold"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level2-00",
+        "name": "Wall Level2 0",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            -1000.0,
+            0.0,
+            616.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.1,
+            8.0,
+            3.0
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level2-01",
+        "name": "Wall Level2 1",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            -500.0,
+            -400.0,
+            616.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            10.0,
+            0.1,
+            3.0
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level2-02",
+        "name": "Wall Level2 2",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            -500.0,
+            400.0,
+            616.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            10.0,
+            0.1,
+            3.0
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level2-03",
+        "name": "Wall Level2 3",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            0.0,
+            -230.0,
+            616.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.1,
+            3.4,
+            3.0
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level2-04",
+        "name": "Wall Level2 4",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            300.0,
+            -400.0,
+            616.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            6.0,
+            0.1,
+            3.0
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level2-05",
+        "name": "Wall Level2 5",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            0.0,
+            230.0,
+            616.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.1,
+            3.4,
+            3.0
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level2-06",
+        "name": "Wall Level2 6",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            300.0,
+            400.0,
+            616.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            6.0,
+            0.1,
+            3.0
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level2-07",
+        "name": "Wall Level2 7",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            600.0,
+            -225.0,
+            616.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.1,
+            3.5,
+            3.0
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level2-08",
+        "name": "Wall Level2 8",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            800.0,
+            -400.0,
+            616.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            4.0,
+            0.1,
+            3.0
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level2-09",
+        "name": "Wall Level2 9",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            600.0,
+            225.0,
+            616.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.1,
+            3.5,
+            3.0
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level2-10",
+        "name": "Wall Level2 10",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            800.0,
+            400.0,
+            616.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            4.0,
+            0.1,
+            3.0
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "wall-level2-11",
+        "name": "Wall Level2 11",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            1000.0,
+            0.0,
+            616.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.1,
+            8.0,
+            3.0
+          ]
+        },
+        "material": {
+          "preset": "dark"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "stair-step-0",
+        "name": "Stair step 0",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            760.0,
+            0.0,
+            35.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.75,
+            0.9,
+            0.11
+          ]
+        },
+        "material": {
+          "preset": "gold"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "stair-step-1",
+        "name": "Stair step 1",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            771.0,
+            0.0,
+            97.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.75,
+            0.9,
+            0.11
+          ]
+        },
+        "material": {
+          "preset": "gold"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "stair-step-2",
+        "name": "Stair step 2",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            782.0,
+            0.0,
+            159.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.75,
+            0.9,
+            0.11
+          ]
+        },
+        "material": {
+          "preset": "gold"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "stair-step-3",
+        "name": "Stair step 3",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            793.0,
+            0.0,
+            221.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.75,
+            0.9,
+            0.11
+          ]
+        },
+        "material": {
+          "preset": "gold"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "stair-step-4",
+        "name": "Stair step 4",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            804.0,
+            0.0,
+            283.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.75,
+            0.9,
+            0.11
+          ]
+        },
+        "material": {
+          "preset": "gold"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "stair-step-5",
+        "name": "Stair step 5",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            815.0,
+            0.0,
+            345.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.75,
+            0.9,
+            0.11
+          ]
+        },
+        "material": {
+          "preset": "gold"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "stair-step-6",
+        "name": "Stair step 6",
+        "kind": "mesh",
+        "source": "engine:/Engine/BasicShapes/Cube",
+        "transform": {
+          "location": [
+            826.0,
+            0.0,
+            407.0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.75,
+            0.9,
+            0.11
+          ]
+        },
+        "material": {
+          "preset": "gold"
+        },
+        "physics": {
+          "body": "static"
+        }
+      },
+      {
+        "id": "prop-bush-a",
+        "name": "prop-bush-a",
+        "kind": "mesh",
+        "source": "/Game/StarterContent/Props/SM_Bush",
+        "transform": {
+          "location": [
+            1550,
+            720,
+            0
+          ],
+          "rotation": [
+            0,
+            15,
+            0
+          ],
+          "scale": [
+            2.1,
+            2.1,
+            2.1
+          ]
+        }
+      },
+      {
+        "id": "prop-bush-b",
+        "name": "prop-bush-b",
+        "kind": "mesh",
+        "source": "/Game/StarterContent/Props/SM_Bush",
+        "transform": {
+          "location": [
+            -1520,
+            700,
+            0
+          ],
+          "rotation": [
+            0,
+            15,
+            0
+          ],
+          "scale": [
+            2.4,
+            2.4,
+            2.4
+          ]
+        }
+      },
+      {
+        "id": "prop-rock-a",
+        "name": "prop-rock-a",
+        "kind": "mesh",
+        "source": "/Game/StarterContent/Props/SM_Rock",
+        "transform": {
+          "location": [
+            1650,
+            -720,
+            0
+          ],
+          "rotation": [
+            0,
+            15,
+            0
+          ],
+          "scale": [
+            1.8,
+            1.8,
+            1.8
+          ]
+        }
+      },
+      {
+        "id": "prop-rock-b",
+        "name": "prop-rock-b",
+        "kind": "mesh",
+        "source": "/Game/StarterContent/Props/SM_Rock",
+        "transform": {
+          "location": [
+            -1600,
+            -700,
+            0
+          ],
+          "rotation": [
+            0,
+            15,
+            0
+          ],
+          "scale": [
+            1.5,
+            1.5,
+            1.5
+          ]
+        }
+      }
+    ]
+  },
+  "graphs": [
+    {
+      "id": "graph-main",
+      "name": "Main",
+      "variables": [],
+      "nodes": [
+        {
+          "id": "n-start",
+          "type": "event.begin_play",
+          "pos": {
+            "x": 80,
+            "y": 120
+          },
+          "args": {}
+        }
+      ],
+      "edges": []
+    }
+  ],
+  "tests": [
+    {
+      "id": "t1",
+      "name": "building2sim demo scene present",
+      "steps": [
+        {
+          "kind": "assert_scene",
+          "op": ">=",
+          "value": 40
+        },
+        {
+          "kind": "assert_artifact",
+          "name": "screenshot"
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "mode": "fixed",
+    "fov": 52,
+    "location": [
+      1900,
+      -2700,
+      1550
+    ],
+    "rotation": [
+      -21.5,
+      125.4,
+      0
+    ]
+  },
+  "lighting": {
+    "preset": "outdoor"
+  },
+  "postprocess": {
+    "bloom": 0.15,
+    "dof": false,
+    "focalDistance": 2500,
+    "fstop": 2.8
+  },
+  "flow": {
+    "format": "agentviewer.flow",
+    "version": 1,
+    "stages": [
+      {
+        "id": "topology",
+        "title": "1 拓扑：两层、六房间、四扇门、一条楼梯连接",
+        "description": "邻接 4 条；实际校验通过=true；公开 IFC 的另一条样例被质量门以 exit 2 拒绝。"
+      },
+      {
+        "id": "semantic",
+        "title": "2 语义与门洞：6/6 房间有来源，24 个墙片保留 4 处门洞",
+        "description": "T9 只给规则/显式来源标签；T3 只做二维区间切分，不冒充 3D CAD 布尔。"
+      },
+      {
+        "id": "usd",
+        "title": "3 USD：30 个碰撞体，30 个物理材质绑定",
+        "description": "6 个地板 + 24 个墙片，全部带 CollisionAPI；T12 严格结构门通过，但未在 Isaac/PhysX 运行。"
+      },
+      {
+        "id": "repro",
+        "title": "4 可复现：15/15 步完成，结果带哈希与未验证清单",
+        "description": "物理参数是默认假设或用户配置，不是材料实测；没有真实客户通过率或付费试点。"
+      }
+    ]
+  }
+}

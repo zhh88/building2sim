@@ -1,0 +1,56 @@
+{
+  "schema_version": "0.2",
+  "tool": "b2s-collision",
+  "tool_version": "0.2.0",
+  "source_model_schema": "0.2.0",
+  "output_usd": "15_collision.usda",
+  "output_usd_sha256": "bbb5b9a1ad85a28b2d6eb129ea7e7667a58f7031bdbb043bcb2f4adeb158bcd4",
+  "settings": {
+    "default_storey_height_m": 3.0,
+    "wall_thickness_m": 0.1,
+    "floor_thickness_m": 0.05,
+    "tol_m": 0.5
+  },
+  "summary": {
+    "storeys": 2,
+    "floor_colliders": 6,
+    "wall_colliders": 24,
+    "total_colliders": 30,
+    "doors_total": 4,
+    "doors_with_openings": 4,
+    "unresolved_doors": 0
+  },
+  "storeys": [
+    {
+      "name": "Level1",
+      "elevation_m": 0.0,
+      "height_m": 4.5,
+      "floor_colliders": 3,
+      "wall_colliders": 12
+    },
+    {
+      "name": "Level2",
+      "elevation_m": 4.5,
+      "height_m": 3.0,
+      "floor_colliders": 3,
+      "wall_colliders": 12
+    }
+  ],
+  "warnings": [],
+  "verification": {
+    "reopened": true,
+    "up_axis": "Z",
+    "meters_per_unit": 1.0,
+    "collision_prims": 30,
+    "floor_colliders": 6,
+    "wall_colliders": 24,
+    "physics_runtime_tested": false,
+    "semantic_attributes_written": false
+  },
+  "unverified": [
+    "未在 Isaac Sim / PhysX 或其他目标运行时加载和执行",
+    "未生成 ceiling、动态刚体、质量、摩擦或恢复系数",
+    "墙体是二维轮廓拉伸的近似静态碰撞，不是精确 CAD 布尔结果",
+    "未写入 USD Semantics 或 object-level 语义标签"
+  ]
+}

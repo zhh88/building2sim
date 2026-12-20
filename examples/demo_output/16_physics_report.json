@@ -1,0 +1,40 @@
+{
+  "schema_version": "0.2",
+  "tool": "b2s-physics",
+  "tool_version": "0.2.0",
+  "input_usd": "15_collision.usda",
+  "input_usd_sha256": "bbb5b9a1ad85a28b2d6eb129ea7e7667a58f7031bdbb043bcb2f4adeb158bcd4",
+  "output_usd": "16_physics.usda",
+  "output_usd_sha256": "624de68e9108e07fa279191477e05eecb4d1bd8b8d9829fb5762afde3caa5ca7",
+  "material_path": "/PhysicsMaterials/BuildingSurface",
+  "profile_name": "inline/default",
+  "parameters": {
+    "static_friction": 0.6,
+    "dynamic_friction": 0.5,
+    "restitution": 0.0
+  },
+  "parameter_sources": {
+    "static_friction": "default_assumed",
+    "dynamic_friction": "default_assumed",
+    "restitution": "default_assumed"
+  },
+  "warnings": [],
+  "summary": {
+    "colliders_total": 30,
+    "colliders_bound": 30
+  },
+  "verification": {
+    "reopened": true,
+    "material_api_persisted": true,
+    "all_colliders_bound": true,
+    "parameters_are_measured": false,
+    "target_runtime_tested": false,
+    "semantic_attributes_written": false
+  },
+  "unverified": [
+    "参数是默认假设或用户配置，不是材料实测值或现场标定结果",
+    "未在 Isaac Sim / PhysX 或其他物理运行时中执行",
+    "未创建 RigidBody、质量、惯性张量、密度或关节",
+    "未写入 USD Semantics 标签，也不保证碰撞保真度"
+  ]
+}

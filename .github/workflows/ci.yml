@@ -1,0 +1,143 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    name: core-${{ matrix.os }}-py${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.12"]
+    defaults:
+      run:
+        working-directory: tools_src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install core package
+        run: >-
+          python -m pip install -e packages/building2sim-core
+          -e packages/building2sim-room-adj
+          -e packages/building2sim-navgraph
+          -e packages/building2sim-validate
+          -e packages/building2sim-semantic
+          -e packages/building2sim-wallcut
+          -e .
+      - name: Run core tests
+        run: python -m unittest discover -s tests -v
+
+  ifc:
+    name: ifc-ubuntu-py3.12
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools_src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install IFC extra
+        run: >-
+          python -m pip install -e packages/building2sim-core
+          -e packages/building2sim-ifc
+          -e packages/building2sim-room-adj
+          -e packages/building2sim-navgraph
+          -e packages/building2sim-validate
+          -e packages/building2sim-semantic
+          -e packages/building2sim-wallcut
+          -e packages/building2sim-rebase
+          -e packages/building2sim-storeys
+          -e packages/building2sim-spaces
+          -e packages/building2sim-vertical
+          -e .
+          "ifcopenshell>=0.9,<0.10"
+          "pyproj>=3.6"
+      - name: Run tests with public IFC fixture
+        run: python -m unittest discover -s tests -v
+
+  packaging:
+    name: standalone-packages
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools_src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build tool
+        run: python -m pip install build
+      - name: Build all distributions
+        run: |
+          python -m build --no-isolation --outdir dist packages/building2sim-core
+          python -m build --no-isolation --outdir dist packages/building2sim-ifc
+          python -m build --no-isolation --outdir dist packages/building2sim-room-adj
+          python -m build --no-isolation --outdir dist packages/building2sim-navgraph
+          python -m build --no-isolation --outdir dist packages/building2sim-validate
+          python -m build --no-isolation --outdir dist packages/building2sim-semantic
+          python -m build --no-isolation --outdir dist packages/building2sim-wallcut
+          python -m build --no-isolation --outdir dist packages/building2sim-collision
+          python -m build --no-isolation --outdir dist packages/building2sim-physics
+          python -m build --no-isolation --outdir dist packages/building2sim-verify
+          python -m build --no-isolation --outdir dist packages/building2sim-plan-ocr
+          python -m build --no-isolation --outdir dist packages/building2sim-rebase
+          python -m build --no-isolation --outdir dist packages/building2sim-storeys
+          python -m build --no-isolation --outdir dist packages/building2sim-spaces
+          python -m build --no-isolation --outdir dist packages/building2sim-vertical
+          python -m build --no-isolation --outdir dist .
+      - name: Verify isolated installs and standalone entry points
+        run: python scripts/verify_distributions.py
+
+  usd:
+    name: usd-collision-ubuntu-py3.12
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools_src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install collision runtime
+        run: >-
+          python -m pip install -e packages/building2sim-core
+          -e packages/building2sim-wallcut
+          -e packages/building2sim-collision
+          -e packages/building2sim-physics
+          -e packages/building2sim-verify
+          "usd-core==25.5"
+      - name: Run all tests with USD available
+        run: python -m unittest discover -s tests -v
+
+  image:
+    name: plan-image-ubuntu-py3.12
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools_src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image runtime
+        run: >-
+          python -m pip install -e packages/building2sim-core
+          -e packages/building2sim-plan-ocr
+          "opencv-python-headless>=4.8,<5"
+      - name: Run tests with OpenCV available
+        run: python -m unittest discover -s tests -v

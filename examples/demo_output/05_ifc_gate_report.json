@@ -1,0 +1,33 @@
+{
+  "schema_version": "0.2",
+  "scope": "topology-v0.2",
+  "ok": false,
+  "errors": [
+    "房间拓扑不连通：存在 2 个独立连通分量"
+  ],
+  "warnings": [],
+  "unverified": [
+    "IndoorGML / GML XSD 标准符合性（当前没有模式验证）",
+    "IFC 来源、单位、坐标配准和原始精度（需由读取阶段另行核验）",
+    "语义类别、碰撞代理、质量/摩擦等物理属性与 USD 导出（当前版本未实现）",
+    "目标仿真器加载、跨层通行和真实机器人可行性（需 T12 验收）"
+  ],
+  "stats": {
+    "storeys": 2,
+    "cells": 7,
+    "doors_total": 5,
+    "transitions": 5,
+    "unresolved_doors": 0,
+    "interlayer": 1
+  },
+  "checks": {
+    "storey_count": 2,
+    "room_count": 7,
+    "door_count": 5,
+    "resolved_doors": 5,
+    "vertical_count": 1,
+    "valid_vertical_endpoints": 1,
+    "require_connected": true,
+    "tol_m": 2.0
+  }
+}

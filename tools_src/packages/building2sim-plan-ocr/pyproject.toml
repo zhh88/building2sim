@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "building2sim-plan-ocr"
+version = "0.2.0"
+description = "T11 first slice: raster room-region vectorisation from clean floor-plan images"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "building2sim-core>=0.2,<0.3",
+    "opencv-python-headless>=4.8,<5",
+]
+
+[project.scripts]
+b2s-plan-ocr = "b2s_plan_ocr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["b2s_plan_ocr*"]

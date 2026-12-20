@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "building2sim-core"
+version = "0.2.0"
+description = "Versioned BuildingModel contract and shared pure-Python geometry for building2sim tools"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["b2s_core*"]
+
+[tool.setuptools.package-data]
+b2s_core = ["schemas/*.json"]

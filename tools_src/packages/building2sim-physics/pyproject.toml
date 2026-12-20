@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "building2sim-physics"
+version = "0.2.0"
+description = "T8 standalone static-surface physics material authoring and verification for USD"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = ["usd-core==25.5"]
+
+[project.scripts]
+b2s-physics = "b2s_physics.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["b2s_physics*"]

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "building2sim-semantic"
+version = "0.2.0"
+description = "T9 standalone rule-based room semantic labels with explicit provenance and unknown state"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = ["building2sim-core>=0.2,<0.3"]
+
+[project.scripts]
+b2s-semantic = "b2s_semantic.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["b2s_semantic*"]

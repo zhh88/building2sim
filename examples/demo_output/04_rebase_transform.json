@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.2",
+  "tool": "b2s-rebase",
+  "source_ifc": "AC20-FZK-Haus.ifc",
+  "source_sha256": "70cc8ff245fc0894201d96496c031005a5cbd7a96b22d8a1b87c5a883fb77994",
+  "output_ifc": "04_local.ifc",
+  "output_sha256": "7ac8e98df22a5352d32b1f8c78b7e11ff1ec5a41c6b802eedfb1e6c6bbff26c5",
+  "epsg": 4547,
+  "anchor_input": [
+    1250.5,
+    430.25,
+    2.5
+  ],
+  "anchor_kind": "xy",
+  "offset_xyz_m": [
+    1250.5,
+    430.25,
+    2.5
+  ],
+  "offset_xyz_ifc_units": [
+    1250.5,
+    430.25,
+    2.5
+  ],
+  "ifc_unit_scale_to_m": 1.0,
+  "up_axis": "Z",
+  "method": "translate root IfcLocalPlacement relative locations",
+  "root_placements_shifted": 4,
+  "map_conversion_rewritten": false,
+  "map_conversion_present": false,
+  "verification": {
+    "compared_products": 127,
+    "missing_products": 0,
+    "max_abs_error_m": 2.2737367544323206e-13,
+    "tolerance_m": 1e-05,
+    "status": "passed"
+  }
+}

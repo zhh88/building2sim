@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://building2sim.invalid/schemas/building_model-0.2.0.schema.json",
+  "title": "building2sim BuildingModel",
+  "description": "Versioned intermediate contract for the public CLI tools. Geometry is a 2D projection and does not by itself assert physical or semantic validity.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "schema_version", "crs", "storeys", "verticals"],
+  "properties": {
+    "name": {"type": "string"},
+    "schema_version": {"const": "0.2.0"},
+    "crs": {"type": "object"},
+    "storeys": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/storey"}
+    },
+    "verticals": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/vertical"}
+    }
+  },
+  "$defs": {
+    "point2": {
+      "type": "array",
+      "prefixItems": [{"type": "number"}, {"type": "number"}],
+      "minItems": 2
+    },
+    "room": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["guid", "name", "storey", "polygon", "centroid", "area"],
+      "properties": {
+        "guid": {"type": "string", "minLength": 1},
+        "name": {"type": "string"},
+        "storey": {"type": "string"},
+        "polygon": {
+          "type": "array",
+          "minItems": 3,
+          "items": {"$ref": "#/$defs/point2"}
+        },
+        "centroid": {"$ref": "#/$defs/point2"},
+        "area": {"type": "number", "minimum": 0}
+      }
+    },
+    "door": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["guid", "name", "storey", "point", "connects", "width", "swing"],
+      "properties": {
+        "guid": {"type": "string", "minLength": 1},
+        "name": {"type": "string"},
+        "storey": {"type": "string"},
+        "point": {"$ref": "#/$defs/point2"},
+        "connects": {"type": "array", "items": {"type": "string"}},
+        "width": {"type": "number", "exclusiveMinimum": 0},
+        "swing": {"type": "string"}
+      }
+    },
+    "wall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["guid", "storey", "mesh"],
+      "properties": {
+        "guid": {"type": "string", "minLength": 1},
+        "storey": {"type": "string"},
+        "mesh": {"type": "string"}
+      }
+    },
+    "storey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "elevation", "rooms", "doors", "walls"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "elevation": {"type": "number"},
+        "rooms": {"type": "array", "items": {"$ref": "#/$defs/room"}},
+        "doors": {"type": "array", "items": {"$ref": "#/$defs/door"}},
+        "walls": {"type": "array", "items": {"$ref": "#/$defs/wall"}}
+      }
+    },
+    "vertical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "from_storey", "to_storey", "at", "clearance", "guid"],
+      "properties": {
+        "type": {"enum": ["stair", "elevator"]},
+        "from_storey": {"type": "string"},
+        "to_storey": {"type": "string"},
+        "at": {"$ref": "#/$defs/point2"},
+        "clearance": {"type": "number", "exclusiveMinimum": 0},
+        "guid": {"type": "string"}
+      }
+    }
+  }
+}

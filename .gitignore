@@ -1,0 +1,38 @@
+# Python build and runtime artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Local environment and secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Keep private commercial material outside the public repository. These
+# patterns are a safety net, not a substitute for a separate private workspace.
+private/
+commercial/
+customer-data/
+customer_data/
+prospects/
+*.private.md
+
+# Local outputs and downloaded source data
+outputs/
+tmp/
+*.log
+tools_src/tests/out/
+examples/lead/data/
+examples/gallery/*.zip
